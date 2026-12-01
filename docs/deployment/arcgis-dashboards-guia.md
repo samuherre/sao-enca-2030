@@ -1,9 +1,16 @@
-# Guía de construcción — Dashboards ArcGIS (SAO ENCA)
+# Guía de construcción — widgets ArcGIS (SAO ENCA)
 
-Guía única y ordenada para montar en ArcGIS Online los **3 dashboards** que
-replican las vistas de la demo de Vercel: **Biodiversidad**, **Bibliometría** y
-**Seguimiento ENCA**. Cada widget indica qué tabla usar, qué campo y qué poner
-en cada opción del editor.
+> **Nota de contenedor (leer antes):** el contenedor principal de las 3 vistas
+> es **Experience Builder** (páginas con scroll), no un Dashboard de pantalla
+> fija. Ver `docs/deployment/arcgis-experience-builder-guia.md` y la decisión en
+> `arcgis-migration.md`. Esta guía sigue siendo válida como **referencia de
+> datos**: qué tabla, qué campo y qué estadística usa cada elemento. Esos
+> mismos widgets (indicador, gráfico, lista, tabla, mapa) existen tanto en
+> Dashboards como, de forma equivalente, en Experience Builder.
+
+Referencia única y ordenada de los elementos de las 3 vistas de la demo de
+Vercel: **Biodiversidad**, **Bibliometría** y **Seguimiento ENCA**. Cada elemento
+indica qué tabla usar, qué campo y qué estadística.
 
 > Todas las tablas están en la carpeta **`SAO - Observatorio`**, compartidas a
 > nivel organización. Los nombres de campo son EXACTOS (cópialos tal cual).

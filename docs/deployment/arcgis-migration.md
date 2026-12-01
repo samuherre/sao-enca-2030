@@ -18,6 +18,25 @@ Biodiversidad) de la demo de Vercel a la app pública de SAO en ArcGIS Online.
 | App builder (Experience Builder / Dashboards / Instant Apps) | La vista (widgets no-code) | El frontend React (las 3 páginas) |
 | Notebooks / ArcGIS API for Python | La automatización | Los pipelines (`gbif_bird_counts`, `classify_dataset`, `importar_enca_excel`) |
 
+### Contenedor de presentación elegido (decisión)
+
+Las 3 vistas de la demo (Biodiversidad, Bibliometría, ENCA) son **páginas
+largas con scroll**, no tableros de una pantalla. Por eso el contenedor
+principal es **ArcGIS Experience Builder** (páginas con secciones y scroll, lo
+más parecido al frontend React), NO un Dashboard. El Dashboard sirve como
+**resumen ejecutivo compacto** opcional y puede incrustarse dentro de la
+Experience.
+
+Esto es coherente con la integración final decidida en
+`docs/deployment/wordpress-sao-embed.md`: la app de ArcGIS se embebe en el sitio
+de SAO por **iframe** (como un vídeo de YouTube), y un iframe **admite scroll**.
+Por tanto una página larga es válida; no hay que forzar todo a una pantalla.
+
+Si la organización NO tuviera licencia de Experience Builder (verificar en
+Contenido → Crear aplicación), el plan B es **Instant Apps** (también permite
+apps con desplazamiento) o combinar Dashboards + Instant Apps. Todas reutilizan
+las mismas 28 tablas.
+
 La app pública (`moacolombia.org/enca/`, montada por jcgomez_dreamgis) ya usa
 este modelo: su texto NO está escrito a mano, lo lee de una tabla alojada
 (`ContenidoENCA_publico`, visible vía `.../FeatureServer/1/query?...`). Editar
