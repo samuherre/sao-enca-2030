@@ -5,6 +5,13 @@ ENCA). Experience Builder arma **páginas web con scroll y secciones**, lo más
 parecido al frontend de la demo de Vercel. Reutiliza las 28 tablas ya publicadas
 (carpeta `SAO - Observatorio`) y el web map `AU_biodiv_mapa_web`.
 
+> **Decisión (aprobada por Julián):** se construye la app ArcGIS propia
+> (Experience `AU_experiencia_observatorio`) con su URL pública — "camino 1".
+> La integración dentro de la sección "Resultados" del sitio actual se coordina
+> DESPUÉS, con el producto ya en mano. El **estilo** (imágenes de fondo,
+> colores) se ajusta al FINAL, una vez montado todo el contenido; Julián pidió
+> algo sencillo ("un par de fotos de fondo y poco más").
+
 > Para QUÉ tabla/campo usa cada gráfico o KPI, consulta la referencia de datos:
 > `docs/deployment/arcgis-dashboards-guia.md`. Esta guía explica el CÓMO montar
 > la página; aquella, el QUÉ dato va en cada elemento.
