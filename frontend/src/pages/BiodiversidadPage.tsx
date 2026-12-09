@@ -23,7 +23,7 @@ import {
 } from "recharts";
 
 import { ErrorBanner, LoadingIndicator } from "../components";
-import { STATIC_MODE } from "../config";
+import { STATIC_MODE, MOSTRAR_USO_INTERNO } from "../config";
 import { useConsultaGbifEnVivo, useResumenGbif } from "../hooks";
 import type { ResumenGBIF } from "../types";
 
@@ -2233,11 +2233,10 @@ export function BiodiversidadPage() {
       <MapaCard resumen={resumen} />
       <LimitacionesCard />
 
-      {/* Información de administración, no de valor para el usuario de SAO:
-          el histórico de ejecuciones y los archivos CSV preparados para ArcGIS.
-          Se oculta en un bloque colapsable para no saturar la vista, pero se
-          conserva (trazabilidad) y queda a mano para uso interno. */}
-      <DetallesTecnicos resumen={resumen} />
+      {/* Información de administración, no de valor para el público: histórico
+          de ejecuciones y CSV preparados para ArcGIS. Se OCULTA en el
+          despliegue público; se reactiva con VITE_MOSTRAR_USO_INTERNO=true. */}
+      {MOSTRAR_USO_INTERNO ? <DetallesTecnicos resumen={resumen} /> : null}
     </div>
   );
 }

@@ -120,26 +120,6 @@ export function App() {
     <main className="app">
       <h1>SAO ENCA 2030</h1>
 
-      {/* Aviso de demo: deja claro que es un corte de solo lectura para
-          retroalimentación, no la aplicación definitiva (destino: ArcGIS). */}
-      {STATIC_MODE ? (
-        <p
-          style={{
-            margin: "0 0 1rem",
-            padding: "0.6rem 0.9rem",
-            backgroundColor: "#faf3df",
-            border: "1px solid #ecdcae",
-            borderRadius: "0.375rem",
-            color: "#5a4a1f",
-            fontSize: "0.9rem",
-          }}
-        >
-          <strong>Versión de demostración (solo lectura).</strong> Los datos son un
-          corte tomado para revisión y retroalimentación; la creación de registros
-          está deshabilitada. La aplicación definitiva se construirá sobre ArcGIS.
-        </p>
-      ) : null}
-
       {/* Navegación de nivel superior entre Componente A y Componente B. */}
       <nav
         role="tablist"

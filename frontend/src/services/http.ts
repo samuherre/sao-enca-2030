@@ -65,8 +65,8 @@ async function requestStatic<T>(path: string, method: HttpMethod): Promise<T> {
   if (method !== "GET") {
     throw new ApiError(
       "http",
-      "Esta es una versión de demostración de solo lectura: la creación de " +
-        "datos no está disponible aquí.",
+      "Esta vista es de solo lectura: la creación de datos no está " +
+        "disponible aquí.",
       { status: 405, code: "static_demo_read_only" },
     );
   }
