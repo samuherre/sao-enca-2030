@@ -77,9 +77,12 @@ jobs:
           git push || echo "Nada que empujar"
 
       # 4) OPCIONAL: publicar también en ArcGIS Online (respaldo). Solo si se
-      #    lanzó manualmente con publicar_arcgis=true Y existen los secrets.
+      #    pidió manualmente Y están configurados los secrets. Si faltan, se
+      #    omite sin tumbar el run (continue-on-error): el destino público es
+      #    Vercel, ArcGIS es solo respaldo.
       - name: (Opcional) Publicar en ArcGIS Online
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.publicar_arcgis == true }}
+        continue-on-error: true
         env:
           ARCGIS_URL: ${{ secrets.ARCGIS_URL }}
           ARCGIS_USERNAME: ${{ secrets.ARCGIS_USERNAME }}
