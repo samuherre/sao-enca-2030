@@ -1,35 +1,35 @@
-# Ejecución mensual del piloto de cifras de aves (GBIF -> ArcGIS Online).
+# Actualización mensual automática de las cifras de aves (GBIF).
 #
-# Este workflow es el "reloj" del Camino 3: ejecuta la extracción y la
-# publicación una vez al mes, SIN depender de ningún PC personal.
+# Es el "reloj" de la actualización de datos de Biodiversidad, SIN depender de
+# ningún PC. Una vez al mes:
+#   1. Extrae el corte más reciente de GBIF (API pública y gratuita).
+#   2. Regenera el SNAPSHOT que consume la app pública (Vercel) para la vista de
+#      biodiversidad, y reañade las claves de enlace (gbif_portal_key, gadm_gid).
+#   3. Commitea el snapshot y el histórico -> al hacer push, Vercel redespliega
+#      solo, de modo que la vista pública queda actualizada.
+#   4. (Opcional) Publica además las tablas en ArcGIS Online, solo si están
+#      configurados los secrets de ArcGIS (respaldo; no es el destino público).
 #
-# Seguridad:
-#   - Las credenciales de ArcGIS se leen de GitHub *Secrets* (Settings >
-#     Secrets and variables > Actions). NUNCA se escriben en el repositorio.
-#   - El paquete `arcgis` se instala SOLO aquí (en el runner), no en el entorno
-#     local de desarrollo.
+# Coste: 0. GitHub Actions es gratis para el repo y GBIF es una API pública.
 #
-# Antes de habilitarlo hay que:
-#   1. Crear las dos tablas alojadas en ArcGIS Online (ver la guía de carga).
-#   2. Definir los 5 secrets (abajo) con los datos de la cuenta de SAO.
-# Mientras no existan los secrets, se puede lanzar en modo dry-run manual.
+# Seguridad: las credenciales de ArcGIS (si se usan) se leen de GitHub Secrets;
+# nunca se escriben en el repositorio.
 
 name: Cifras de aves (mensual)
 
 on:
   schedule:
-    # 06:00 UTC del día 1 de cada mes. Ajustable.
+    # 06:00 UTC del día 1 de cada mes.
     - cron: "0 6 1 * *"
   workflow_dispatch:
-    # Permite lanzarlo manualmente desde la pestaña Actions.
     inputs:
-      dry_run:
-        description: "Ejecutar sin publicar en ArcGIS (solo extraer/exportar)"
+      publicar_arcgis:
+        description: "Publicar también en ArcGIS Online (requiere secrets)"
         type: boolean
-        default: true
+        default: false
 
 permissions:
-  contents: write  # para commitear el histórico/run_log actualizados
+  contents: write  # para commitear snapshot/histórico actualizados
 
 jobs:
   run:
@@ -43,10 +43,43 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar dependencia de publicación (solo en el runner)
-        run: python -m pip install --upgrade pip arcgis
+      - name: Instalar dependencias del backend (para generar el snapshot)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
 
-      - name: Ejecutar pipeline (extraer -> exportar -> publicar)
+      # 1) Extraer el corte más reciente de GBIF y exportar CSV. El pipeline
+      #    corre siempre en modo --dry-run (extrae y exporta; NO toca ArcGIS).
+      #    La publicación a ArcGIS se hace aparte, solo si se pide (paso 4).
+      - name: Extraer corte de GBIF (sin publicar)
+        run: python scripts/biodiversity_pilot/publish_to_arcgis.py --dry-run
+
+      # 2) Regenerar el snapshot de biodiversidad que consume la app pública y
+      #    reañadir las claves de enlace (gbif_portal_key, gadm_gid).
+      - name: Regenerar snapshot de biodiversidad (para Vercel)
+        run: |
+          python scripts/data/generar_snapshot_biodiversidad.py
+          python scripts/data/resolver_claves_gbif_portal.py
+          python scripts/data/resolver_gadm_departamentos.py
+
+      # 3) Commitear snapshot + histórico. El push dispara el redepliegue de
+      #    Vercel (conectado a la rama principal).
+      - name: Commitear snapshot e histórico
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/api-snapshot/biodiversidad/gbif/resumen.json \
+                  outputs/biodiversity_pilot/gbif/history \
+                  outputs/biodiversity_pilot/gbif/arcgis/run_log.csv \
+                  outputs/biodiversity_pilot/gbif/bird_record_counts_*.* || true
+          git commit -m "chore(biodiversity): actualización mensual de cifras de aves [skip ci]" \
+            || echo "Sin cambios que commitear"
+          git push || echo "Nada que empujar"
+
+      # 4) OPCIONAL: publicar también en ArcGIS Online (respaldo). Solo si se
+      #    lanzó manualmente con publicar_arcgis=true Y existen los secrets.
+      - name: (Opcional) Publicar en ArcGIS Online
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publicar_arcgis == true }}
         env:
           ARCGIS_URL: ${{ secrets.ARCGIS_URL }}
           ARCGIS_USERNAME: ${{ secrets.ARCGIS_USERNAME }}
@@ -54,16 +87,5 @@ jobs:
           ARCGIS_NATIONAL_TABLE_ID: ${{ secrets.ARCGIS_NATIONAL_TABLE_ID }}
           ARCGIS_PUBLISHER_TABLE_ID: ${{ secrets.ARCGIS_PUBLISHER_TABLE_ID }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
-            python scripts/biodiversity_pilot/publish_to_arcgis.py --dry-run
-          else
-            python scripts/biodiversity_pilot/publish_to_arcgis.py
-          fi
-
-      - name: Guardar histórico y registro de ejecuciones
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add outputs/biodiversity_pilot/gbif/history outputs/biodiversity_pilot/gbif/arcgis/run_log.csv outputs/biodiversity_pilot/gbif/bird_record_counts_*.* || true
-          git commit -m "chore(biodiversity): corte mensual de cifras de aves [skip ci]" || echo "Sin cambios que commitear"
-          git push || echo "Nada que empujar"
+          pip install arcgis
+          python scripts/biodiversity_pilot/publish_to_arcgis.py
