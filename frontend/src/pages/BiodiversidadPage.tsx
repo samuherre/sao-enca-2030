@@ -2209,8 +2209,7 @@ export function BiodiversidadPage() {
 function Encabezado() {
   return (
     <div>
-      <h2 style={{ marginBottom: "0.25rem" }}>Biodiversidad — Datos de GBIF</h2>
-      <p style={{ color: "#567", marginTop: 0 }}>
+      <p style={{ color: "var(--texto-suave)", marginTop: "1rem" }}>
         Cifras de <strong>registros de ocurrencia de aves</strong> en Colombia obtenidas de GBIF
         mediante consultas agregadas. Útil para dimensionar cuánta información de aves del país está
         documentada en la fuente y quién la aporta.

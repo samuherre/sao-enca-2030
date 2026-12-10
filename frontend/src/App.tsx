@@ -20,7 +20,6 @@
 // La navegación es una PILA de niveles. El drill-down apila un nivel; las migas
 // de pan permiten regresar recortando la pila al índice elegido (Req 7.6).
 
-import type { CSSProperties } from "react";
 import { useState } from "react";
 
 import { ResumenEnca } from "./components";
@@ -102,36 +101,52 @@ export function App() {
   // sitio, así que no se requiere VITE_API_URL. En modo normal sí.
   const apiConfigured = STATIC_MODE || API_URL.trim().length > 0;
 
-  /** Estilo de un botón de pestaña según si está activa. */
-  function tabStyle(active: boolean): CSSProperties {
-    return {
-      padding: "0.5rem 1rem",
-      border: "none",
-      borderBottom: active ? "3px solid #2f8f5b" : "3px solid transparent",
-      background: "none",
-      cursor: "pointer",
-      fontSize: "1rem",
-      fontWeight: active ? 700 : 400,
-      color: active ? "#1f5c3a" : "#567",
-    };
+  /** Clase CSS de un botón de pestaña según si está activa. */
+  function tabClass(active: boolean): string {
+    return active ? "tab tab--activa" : "tab";
   }
+
+  /** Clase del hero (foto de ave) según la pestaña activa. */
+  const heroClass =
+    tab === "enca"
+      ? "hero hero--enca"
+      : tab === "bibliometria"
+        ? "hero hero--bibliometria"
+        : "hero hero--biodiversidad";
+
+  /** Título y subtítulo del hero por vista. */
+  const heroTexto =
+    tab === "enca"
+      ? {
+          titulo: "Seguimiento ENCA",
+          sub: "Estructura de la Estrategia: Eje → Meta → Objetivo → Indicador → Actividad.",
+        }
+      : tab === "bibliometria"
+        ? {
+            titulo: "Bibliometría",
+            sub: "Análisis de publicaciones científicas sobre aves de Colombia.",
+          }
+        : {
+            titulo: "Biodiversidad",
+            sub: "Registros de ocurrencia de aves de Colombia (datos de GBIF).",
+          };
 
   return (
     <main className="app">
-      <h1>SAO ENCA 2030</h1>
+      {/* Barra de marca RNOA. */}
+      <div className="marca">
+        <strong>SAO · ENCA 2030</strong>
+        <span className="marca__sub">Observatorio de aves</span>
+      </div>
 
-      {/* Navegación de nivel superior entre Componente A y Componente B. */}
-      <nav
-        role="tablist"
-        aria-label="Secciones"
-        style={{ display: "flex", gap: "0.5rem", borderBottom: "1px solid #dde", marginBottom: "1rem" }}
-      >
+      {/* Navegación de nivel superior. */}
+      <nav className="tabs" role="tablist" aria-label="Secciones">
         <button
           type="button"
           role="tab"
           aria-selected={tab === "enca"}
           onClick={() => setTab("enca")}
-          style={tabStyle(tab === "enca")}
+          className={tabClass(tab === "enca")}
         >
           Seguimiento ENCA
         </button>
@@ -140,7 +155,7 @@ export function App() {
           role="tab"
           aria-selected={tab === "bibliometria"}
           onClick={() => setTab("bibliometria")}
-          style={tabStyle(tab === "bibliometria")}
+          className={tabClass(tab === "bibliometria")}
         >
           Bibliometría
         </button>
@@ -149,11 +164,17 @@ export function App() {
           role="tab"
           aria-selected={tab === "biodiversidad"}
           onClick={() => setTab("biodiversidad")}
-          style={tabStyle(tab === "biodiversidad")}
+          className={tabClass(tab === "biodiversidad")}
         >
           Biodiversidad
         </button>
       </nav>
+
+      {/* Cabecera con foto de ave de la vista activa. */}
+      <header className={heroClass}>
+        <h1>{heroTexto.titulo}</h1>
+        <p>{heroTexto.sub}</p>
+      </header>
 
       {!apiConfigured ? (
         <p>
@@ -166,9 +187,6 @@ export function App() {
 
       {tab === "enca" ? (
         <>
-          <p>
-            Seguimiento de la Estructura ENCA — Eje → Meta → Objetivo → Indicador → Actividad.
-          </p>
           {/* Totales de la estructura (adorno informativo), solo en la vista
               raíz (Ejes) para no distraer durante el drill-down. */}
           {stack.length === 1 ? <ResumenEnca /> : null}

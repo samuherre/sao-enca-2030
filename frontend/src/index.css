@@ -1,22 +1,145 @@
+/* Estilo global — SAO ENCA 2030 (paleta RNOA + tipografía + cabeceras).
+ *
+ * Paleta tomada del sitio de la ENCA (RNOA): azul noche + amarillo + verde.
+ * Las fotos de aves (frontend/public/img/) se usan solo en la BANDA de cabecera
+ * de cada vista, con un degradado oscuro encima para que el título se lea; el
+ * contenido (gráficos, tablas) va sobre fondo claro para máxima legibilidad.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800&display=swap");
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  color: #1a1a1a;
-  background-color: #ffffff;
+  /* Paleta RNOA */
+  --rnoa-azul: #1b1f4b;          /* azul noche de la cabecera ENCA */
+  --rnoa-azul-2: #2a3170;        /* azul medio para degradados */
+  --rnoa-amarillo: #f5b301;      /* amarillo de acento (enlace activo) */
+  --rnoa-verde: #2f8f5b;         /* verde de datos (ya usado en gráficos) */
+  --rnoa-verde-oscuro: #1f5c3a;
+  --texto: #1f2430;
+  --texto-suave: #55607a;
+  --borde: #e2e6ef;
+  --fondo: #f7f8fb;
+
+  font-family: "Nunito Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.55;
+  color: var(--texto);
+  background-color: var(--fondo);
 }
 
 body {
   margin: 0;
+  background-color: var(--fondo);
 }
 
+/* El contenedor principal: más ancho que antes (48rem) para que los gráficos
+   y tablas respiren. */
 .app {
-  max-width: 48rem;
+  max-width: 72rem;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 0 0 3rem;
+}
+
+/* Bloque de contenido con respiración lateral (el hero va a sangre completa). */
+.app > :not(.hero) {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 code {
-  background-color: #f2f2f2;
+  background-color: #eef0f5;
   padding: 0.1rem 0.3rem;
   border-radius: 0.25rem;
+}
+
+/* --- Cabecera (hero) con foto de ave por vista --------------------------- */
+.hero {
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  color: #fff;
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  /* El degradado azul-oscuro encima de la foto asegura contraste del texto. */
+  background-blend-mode: multiply;
+}
+
+.hero--biodiversidad {
+  background-image:
+    linear-gradient(90deg, rgba(27, 31, 75, 0.88) 0%, rgba(27, 31, 75, 0.35) 70%),
+    url("/img/ave-biodiversidad.jpg");
+}
+.hero--bibliometria {
+  background-image:
+    linear-gradient(90deg, rgba(27, 31, 75, 0.88) 0%, rgba(27, 31, 75, 0.35) 70%),
+    url("/img/ave-bibliometria.jpg");
+}
+.hero--enca {
+  background-image:
+    linear-gradient(90deg, rgba(27, 31, 75, 0.88) 0%, rgba(27, 31, 75, 0.35) 70%),
+    url("/img/ave-enca.jpg");
+}
+
+.hero h1,
+.hero h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.hero p {
+  margin: 0.4rem 0 0;
+  max-width: 46rem;
+  font-size: 0.98rem;
+  color: #eef1f8;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Barra superior de marca (logo textual + franja azul RNOA). */
+.marca {
+  background: var(--rnoa-azul);
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.marca strong {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.marca .marca__sub {
+  color: #c9cfe6;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* --- Navegación de pestañas (colores RNOA) ------------------------------ */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--rnoa-azul);
+  padding: 0 1.5rem;
+}
+.tab {
+  padding: 0.75rem 1.1rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #c9cfe6;
+  border-bottom: 3px solid transparent;
+}
+.tab:hover {
+  color: #fff;
+}
+.tab--activa {
+  color: var(--rnoa-amarillo);
+  border-bottom-color: var(--rnoa-amarillo);
+  font-weight: 800;
 }

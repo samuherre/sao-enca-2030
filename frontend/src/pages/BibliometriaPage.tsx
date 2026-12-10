@@ -794,8 +794,7 @@ export function BibliometriaPage() {
 
   return (
     <div>
-      <h2 style={{ marginBottom: "0.25rem" }}>Bibliometría — todas las fuentes</h2>
-      <p style={{ color: "#567", marginTop: 0 }}>
+      <p style={{ color: "var(--texto-suave)", marginTop: "1rem" }}>
         Análisis consolidado del conjunto combinado de todas las fuentes de
         publicaciones científicas sobre aves de Colombia.
       </p>
