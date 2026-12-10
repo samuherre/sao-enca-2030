@@ -5,8 +5,8 @@
   "cobertura_geografica": "Colombia",
   "alcance": "Registros de ocurrencia de aves en Colombia. Son conteos AGREGADOS de GBIF (limit=0 + facet): representan registros de ocurrencia en la fuente, no un conteo de individuos ni de especies únicas.",
   "origen": "almacenado",
-  "extraido_utc": "2026-12-10T01:30:12.772795+00:00",
-  "finalizado_utc": "2026-12-10T01:52:48.266885+00:00",
+  "extraido_utc": "2026-12-10T02:25:35.583256+00:00",
+  "finalizado_utc": "2026-12-10T02:43:13.857569+00:00",
   "estado": "completed",
   "errores": [],
   "nota": "Conteos agregados de GBIF (limit=0 + facet); no se descargaron ocurrencias individuales. 'count' es el total vivo al momento de la consulta. Cifras y nombres no detectados se dejan como null. El desglose por departamento usa el campo stateProvince (texto libre de GBIF); las variantes de un mismo departamento se suman tras canonizar el nombre. Los registros sin departamento no aparecen, por lo que la suma por departamento puede ser menor que el total nacional.",
@@ -606,7 +606,7 @@
       "rank": 22,
       "gadm_gid": "COL.6.9_2",
       "nombre": "Cartagena de Indias",
-      "registros_ocurrencia": 137665
+      "registros_ocurrencia": 137819
     },
     {
       "rank": 23,
@@ -778,15 +778,15 @@
     },
     {
       "rank": 51,
-      "gadm_gid": "COL.8.25_2",
-      "nombre": "Victoria",
-      "registros_ocurrencia": 73185
+      "gadm_gid": "COL.6.42_2",
+      "nombre": "Turbaco",
+      "registros_ocurrencia": 73189
     },
     {
       "rank": 52,
-      "gadm_gid": "COL.6.42_2",
-      "nombre": "Turbaco",
-      "registros_ocurrencia": 73174
+      "gadm_gid": "COL.8.25_2",
+      "nombre": "Victoria",
+      "registros_ocurrencia": 73185
     },
     {
       "rank": 53,
@@ -826,15 +826,15 @@
     },
     {
       "rank": 59,
-      "gadm_gid": "COL.15.48_2",
-      "nombre": "La Calera",
-      "registros_ocurrencia": 69316
+      "gadm_gid": "COL.19.2_2",
+      "nombre": "Dibulla",
+      "registros_ocurrencia": 69454
     },
     {
       "rank": 60,
-      "gadm_gid": "COL.19.2_2",
-      "nombre": "Dibulla",
-      "registros_ocurrencia": 68780
+      "gadm_gid": "COL.15.48_2",
+      "nombre": "La Calera",
+      "registros_ocurrencia": 69316
     },
     {
       "rank": 61,
@@ -25462,7 +25462,7 @@
       "registros_ocurrencia": 1897
     }
   ],
-  "cortes_historicos": 4,
+  "cortes_historicos": 5,
   "historico": [
     {
       "extraido_utc": "2026-10-21T17:45:51.364310+00:00",
@@ -25491,6 +25491,13 @@
       "estado": "completed",
       "total_registros_ocurrencia": 20101838,
       "publicadores_en_ranking": 5
+    },
+    {
+      "extraido_utc": "2026-12-10T02:25:35.583256+00:00",
+      "fecha": "2026-12-10",
+      "estado": "completed",
+      "total_registros_ocurrencia": 20101838,
+      "publicadores_en_ranking": 5
     }
   ],
   "exportaciones": [
@@ -25498,91 +25505,91 @@
       "nombre": "by_basis_of_record.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_basis_of_record.csv",
       "filas": 7,
-      "modificado_utc": "2026-12-10T01:52:48.291157+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.876955+00:00"
     },
     {
       "nombre": "by_department.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_department.csv",
       "filas": 33,
-      "modificado_utc": "2026-12-10T01:52:48.287306+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.874094+00:00"
     },
     {
       "nombre": "by_family.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_family.csv",
       "filas": 127,
-      "modificado_utc": "2026-12-10T01:52:48.290907+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.876768+00:00"
     },
     {
       "nombre": "by_iucn_category.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_iucn_category.csv",
       "filas": 9,
-      "modificado_utc": "2026-12-10T01:52:48.291401+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.877149+00:00"
     },
     {
       "nombre": "by_municipality.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_municipality.csv",
       "filas": 952,
-      "modificado_utc": "2026-12-10T01:52:48.288527+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.874994+00:00"
     },
     {
       "nombre": "by_order.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_order.csv",
       "filas": 36,
-      "modificado_utc": "2026-12-10T01:52:48.290472+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.876447+00:00"
     },
     {
       "nombre": "by_region_enca.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_region_enca.csv",
       "filas": 6,
-      "modificado_utc": "2026-12-10T01:52:48.287697+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.874374+00:00"
     },
     {
       "nombre": "by_species_by_department.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_species_by_department.csv",
       "filas": 33,
-      "modificado_utc": "2026-12-10T01:52:48.287480+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.874211+00:00"
     },
     {
       "nombre": "by_year.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/by_year.csv",
       "filas": 196,
-      "modificado_utc": "2026-12-10T01:52:48.290157+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.876222+00:00"
     },
     {
       "nombre": "national_total_arcgis.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/national_total_arcgis.csv",
-      "filas": 4,
-      "modificado_utc": "2026-12-10T01:52:48.283626+00:00"
+      "filas": 5,
+      "modificado_utc": "2026-12-10T02:43:13.871118+00:00"
     },
     {
       "nombre": "publisher_counts_arcgis.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/publisher_counts_arcgis.csv",
-      "filas": 30,
-      "modificado_utc": "2026-12-10T01:52:48.283967+00:00"
+      "filas": 35,
+      "modificado_utc": "2026-12-10T02:43:13.871391+00:00"
     },
     {
       "nombre": "publishers_latest.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/publishers_latest.csv",
       "filas": 5,
-      "modificado_utc": "2026-12-10T01:52:48.287005+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.873815+00:00"
     },
     {
       "nombre": "run_log.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/run_log.csv",
-      "filas": 2,
-      "modificado_utc": "2026-12-10T01:52:48.296176+00:00"
+      "filas": 3,
+      "modificado_utc": "2026-12-10T02:43:13.880233+00:00"
     },
     {
       "nombre": "threatened_species.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/threatened_species.csv",
       "filas": 111,
-      "modificado_utc": "2026-12-10T01:52:48.291863+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.877492+00:00"
     },
     {
       "nombre": "threatened_species_by_year.csv",
       "ruta_relativa": "outputs/biodiversity_pilot/gbif/arcgis/threatened_species_by_year.csv",
       "filas": 2392,
-      "modificado_utc": "2026-12-10T01:52:48.295176+00:00"
+      "modificado_utc": "2026-12-10T02:43:13.879233+00:00"
     }
   ]
 }
