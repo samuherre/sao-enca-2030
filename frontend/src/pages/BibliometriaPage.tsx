@@ -457,9 +457,6 @@ function CriteriosSeleccion() {
           <strong>Período:</strong> 2020–2030.
         </li>
       </ol>
-      <p style={{ color: "#8a6d1f", fontSize: "0.82rem", marginTop: "0.5rem", marginBottom: 0 }}>
-        Estos criterios de búsqueda son una propuesta del equipo, pendiente de validación con SAO.
-      </p>
     </details>
   );
 }
@@ -795,15 +792,12 @@ export function BibliometriaPage() {
     return <ErrorBanner error="No hay datos bibliométricos disponibles." onRetry={reload} />;
   }
 
-  const fechas = data.fechas_dataset.filter((f) => f.length > 0);
-
   return (
     <div>
       <h2 style={{ marginBottom: "0.25rem" }}>Bibliometría — todas las fuentes</h2>
       <p style={{ color: "#567", marginTop: 0 }}>
-        Análisis consolidado del conjunto combinado de todas las fuentes procesadas
-        {fechas.length > 0 ? ` (datasets: ${fechas.join(", ")})` : ""}. La clasificación por OFC
-        está pendiente de validación con SAO.
+        Análisis consolidado del conjunto combinado de todas las fuentes de
+        publicaciones científicas sobre aves de Colombia.
       </p>
 
       <CriteriosSeleccion />

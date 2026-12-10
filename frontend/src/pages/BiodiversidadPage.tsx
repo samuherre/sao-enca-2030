@@ -546,9 +546,8 @@ function DepartamentosCard({ resumen }: { resumen: ResumenGBIF }) {
 
 /**
  * Desglose por región geográfica de la ENCA, agregando los departamentos por su
- * región PREDOMINANTE. Es una propuesta del equipo (una región por
- * departamento), etiquetada como pendiente de confirmación de SAO: la geografía
- * de los departamentos fronterizos admite más de una región.
+ * región PREDOMINANTE (una región por departamento). La geografía de los
+ * departamentos fronterizos puede corresponder a más de una región.
  */
 function RegionesBloque({ resumen }: { resumen: ResumenGBIF }) {
   const regiones = resumen.regiones;
@@ -567,9 +566,9 @@ function RegionesBloque({ resumen }: { resumen: ResumenGBIF }) {
           marginTop: 0,
         }}
       >
-        <strong>Propuesta, pendiente de confirmación de SAO.</strong> Cada departamento se asigna a
-        su región <strong>predominante</strong> (una región por departamento). Algunos departamentos
-        son fronterizos y admiten más de una región; SAO puede ajustar la asignación.
+        Cada departamento se agrupa en su región <strong>predominante</strong> (una región por
+        departamento). Algunos departamentos son fronterizos y podrían corresponder a más de una
+        región.
       </p>
 
       {regiones.length === 0 ? (
@@ -1214,21 +1213,6 @@ function MunicipiosCard({ resumen }: { resumen: ResumenGBIF }) {
       {/* Nota de migración: el "cruce con el mapa de municipios" lo hace ArcGIS
           uniendo estos conteos con una capa de municipios por el código GADM
           (gadm_gid). No se dibuja aquí un mapa propio. */}
-      <p
-        style={{
-          marginTop: "0.5rem",
-          padding: "0.6rem 0.9rem",
-          backgroundColor: FONDO_SUAVE,
-          border: `1px solid ${BORDE}`,
-          borderRadius: "0.375rem",
-          color: "#456",
-          fontSize: "0.8rem",
-        }}
-      >
-        <strong>Nota (demo):</strong> el cruce con el mapa de municipios se hará en{" "}
-        <strong>ArcGIS</strong>, uniendo estos conteos con una capa de municipios por su código GADM.
-        Aquí se muestran las cifras; el mapa coroplético se monta con las herramientas de ArcGIS.
-      </p>
     </section>
   );
 }
@@ -1488,21 +1472,6 @@ function MapaCard({ resumen }: { resumen: ResumenGBIF }) {
           SAO se montará con la capa nativa de ArcGIS Online, usando estos mismos
           filtros (taxón + publicador + país). No se construye un mapa propio que
           habría que rehacer. */}
-      <p
-        style={{
-          marginTop: "0.5rem",
-          padding: "0.6rem 0.9rem",
-          backgroundColor: FONDO_SUAVE,
-          border: `1px solid ${BORDE}`,
-          borderRadius: "0.375rem",
-          color: "#456",
-          fontSize: "0.8rem",
-        }}
-      >
-        <strong>Nota (demo):</strong> en el sitio definitivo de SAO el mapa de calor se integrará con
-        las herramientas de mapas de <strong>ArcGIS</strong>, usando estos mismos filtros. Aquí se
-        enlaza al mapa de GBIF para no duplicar trabajo que luego se rehace en ArcGIS.
-      </p>
     </section>
   );
 }
@@ -2025,16 +1994,11 @@ function LimitacionesCard() {
           individuo puede tener muchos registros.
         </li>
         <li>
-          <strong>Con desglose por departamento, municipio, región de la ENCA</strong> (la región es
-          una propuesta por región predominante, pendiente de confirmación de SAO),{" "}
-          <strong>por año</strong>, <strong>por grupo taxonómico</strong> (orden y familia) y{" "}
-          <strong>por categoría de amenaza UICN</strong> (con serie por especie amenazada). El{" "}
-          <strong>endemismo</strong> queda pendiente de una lista oficial de SAO. No se inventan
-          datos ausentes.
-        </li>
-        <li>
-          <strong>Es un borrador:</strong> esta vista muestra el contenido de forma preliminar; la
-          versión definitiva de estos datos se publicará en ArcGIS.
+          <strong>Con desglose por departamento, municipio, región de la ENCA</strong> (cada
+          departamento se agrupa en su región predominante), <strong>por año</strong>,{" "}
+          <strong>por grupo taxonómico</strong> (orden y familia) y{" "}
+          <strong>por categoría de amenaza UICN</strong> (con serie por especie amenazada). No se
+          inventan datos ausentes.
         </li>
       </ul>
     </section>
